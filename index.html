@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bloom Flower – For You 💗</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #fff0f5, #e0f7fa, #f3e5f5);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ⭐ STARFIELD USING CSS (no JS dependency) */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 70% 80%, white, transparent),
+        radial-gradient(1.5px 1.5px at 40% 60%, white, transparent),
+        radial-gradient(1.5px 1.5px at 85% 25%, white, transparent),
+        radial-gradient(2px 2px at 10% 75%, white, transparent),
+        radial-gradient(1.5px 1.5px at 55% 15%, white, transparent);
+      animation: twinkleStars 4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.8;
+    }
+
+    body::after {
+      animation-delay: 2s;
+      opacity: 0.5;
+    }
+
+    @keyframes twinkleStars {
+      0%,100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* Falling petals container */
+    .petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1; 
+      overflow: hidden;
+    }
+
+    .petal-fall {
+      position: absolute;
+      width: 20px;
+      height: 30px;
+      background: linear-gradient(to bottom, #ff9ec1, #ff69b4);
+      clip-path: ellipse(50% 60% at 50% 30%);
+      opacity: 0.7;
+      animation: fall-petal linear infinite;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+    }
+
+    /* Random variations using different animation durations & delays */
+    .petal-fall:nth-child(1)  { left: 10%; animation-duration: 12s; animation-delay: 0s; }
+    .petal-fall:nth-child(2)  { left: 25%; animation-duration: 14s; animation-delay: 2s; }
+    .petal-fall:nth-child(3)  { left: 40%; animation-duration: 10s; animation-delay: 4s; }
+    .petal-fall:nth-child(4)  { left: 55%; animation-duration: 16s; animation-delay: 1s; }
+    .petal-fall:nth-child(5)  { left: 70%; animation-duration: 13s; animation-delay: 3s; }
+    .petal-fall:nth-child(6)  { left: 85%; animation-duration: 15s; animation-delay: 5s; }
+    .petal-fall:nth-child(7)  { left: 15%; animation-duration: 11s; animation-delay: 6s; }
+    .petal-fall:nth-child(8)  { left: 30%; animation-duration: 17s; animation-delay: 2.5s; }
+
+    @keyframes fall-petal {
+      0%   { transform: translateY(-100vh) rotate(0deg) translateX(0); }
+      100% { transform: translateY(120vh) rotate(720deg) translateX(60px); }
+    }
+
+    /* Falling hearts container */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart-fall {
+      position: absolute;
+      font-size: 18px;
+      color: #ff69b4;
+      opacity: 0.8;
+      text-shadow: 0 0 6px #ff1493;
+      animation: fall-heart linear infinite;
+    }
+
+    .heart-fall:nth-child(1)  { left: 8%;  animation-duration: 9s;  animation-delay: 1s; }
+    .heart-fall:nth-child(2)  { left: 22%; animation-duration: 11s; animation-delay: 0s; }
+    .heart-fall:nth-child(3)  { left: 35%; animation-duration: 8s;  animation-delay: 3s; }
+    .heart-fall:nth-child(4)  { left: 48%; animation-duration: 12s; animation-delay: 4.5s; }
+    .heart-fall:nth-child(5)  { left: 62%; animation-duration: 10s; animation-delay: 2s; }
+    .heart-fall:nth-child(6)  { left: 78%; animation-duration: 13s; animation-delay: 5.5s; }
+    .heart-fall:nth-child(7)  { left: 92%; animation-duration: 9.5s; animation-delay: 1.5s; }
+
+    @keyframes fall-heart {
+      0%   { transform: translateY(-80vh) scale(0.6) rotate(0deg); opacity: 0.4; }
+      20%  { opacity: 1; }
+      100% { transform: translateY(120vh) scale(1.1) rotate(360deg); opacity: 0; }
+    }
+
+    /* center container */
+    .container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(90vmin, 420px);
+      height: min(90vmin, 420px);
+      animation: floatFlower 6s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .flower {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .petal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 38%;
+      height: 65%;
+      background: linear-gradient(to bottom, #ff9ec1, #ff69b4);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+      transform-origin: 50% 85%;
+      transform: translate(-50%, -50%) rotate(0deg) scale(0.05) translateY(60%);
+      opacity: 0.6;
+      transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: auto;           /* ← ADDED */
+      cursor: pointer;                /* ← ADDED */
+    }
+
+    /* Interactive hover/touch effect for message petals */
+    .petal:hover,
+    .petal:active {
+      transform: translate(-50%, -50%) translateY(-25%) scale(1.18) rotate(8deg) !important;
+      opacity: 1;
+      box-shadow: 0 0 35px rgba(255, 182, 193, 0.9), 0 15px 40px rgba(255, 105, 180, 0.5);
+      z-index: 6;
+    }
+
+    .flower.bloom .petal:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg)   translateY(-42%) scale(1); }
+    .flower.bloom .petal:nth-child(2) { transform: translate(-50%, -50%) rotate(72deg)  translateY(-42%) scale(1); }
+    .flower.bloom .petal:nth-child(3) { transform: translate(-50%, -50%) rotate(144deg) translateY(-42%) scale(1); }
+    .flower.bloom .petal:nth-child(4) { transform: translate(-50%, -50%) rotate(216deg) translateY(-42%) scale(1); }
+    .flower.bloom .petal:nth-child(5) { transform: translate(-50%, -50%) rotate(288deg) translateY(-42%) scale(1); }
+
+    .center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 48%;
+      height: 48%;
+      transform: translate(-50%, -50%) scale(0.6);
+      background: linear-gradient(145deg, #fffacd, #ffd700);
+      border-radius: 50%;
+      box-shadow: 0 0 30px #ffd70088, inset 0 0 25px #ffffffaa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 12%;
+      font-size: clamp(12px, 2.8vmin, 18px);
+      color: #c71585;
+      font-weight: 600;
+      line-height: 1.45;
+      opacity: 0;
+      transition: opacity 0.9s ease 0.4s, transform 1.4s ease;
+      z-index: 5;
+    }
+
+    .flower.bloom .center {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      animation: gentlePulse 3.5s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%,100% { transform: translate(-50%, -50%) scale(1); }
+      50%     { transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    .petal-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: clamp(9px, 2.1vmin, 13px);
+      font-weight: 500;
+      text-shadow: 0 1px 4px #0006;
+      pointer-events: none;
+      white-space: pre-wrap;
+      text-align: center;
+      padding: 0 12%;
+      line-height: 1.3;
+      opacity: 0;
+      transition: opacity 0.9s ease 0.7s;
+    }
+
+    .flower.bloom .petal-text { opacity: 1; }
+
+    @keyframes floatFlower {
+      0%,100% { transform: translate(-50%, -50%) translateY(0); }
+      50%     { transform: translate(-50%, -50%) translateY(-6px); }
+    }
+
+    /* 🎵 music button */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Falling petals -->
+<div class="petals-container">
+  <div class="petal-fall"></div>
+  <div class="petal-fall"></div>
+  <div class="petal-fall"></div>
+  <div class="petal-fall"></div>
+  <div class="petal-fall"></div>
+  <div class="petal-fall"></div>
+  <div class="petal-fall"></div>
+  <div class="petal-fall"></div>
+</div>
+
+<!-- Falling hearts -->
+<div class="hearts-container">
+  <div class="heart-fall">💗</div>
+  <div class="heart-fall">💕</div>
+  <div class="heart-fall">💖</div>
+  <div class="heart-fall">💞</div>
+  <div class="heart-fall">💓</div>
+  <div class="heart-fall">💘</div>
+  <div class="heart-fall">💝</div>
+</div>
+
+<!-- 🎵 LOCAL-FRIENDLY MUSIC (will work after user click) -->
+<audio id="bgm" loop preload="auto">
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn">🎵 Play Music</button>
+
+<div class="container">
+  <div class="flower" onclick="this.classList.toggle('bloom'); playMusicOnce();">
+
+    <div class="petal"><div class="petal-text">Hiii my love</div></div>
+    <div class="petal"><div class="petal-text">mahal na mahal kita</div></div>
+    <div class="petal"><div class="petal-text">sana wag ka mag sawa sakin hehe</div></div>
+    <div class="petal"><div class="petal-text">hehe sorry minsan disappointed ka sakin</div></div>
+    <div class="petal"><div class="petal-text">thank you for making me feel special everyday 💗</div></div>
+
+    <div class="center">
+      love na love kita<br>mwaaaa 😘
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+const bgm = document.getElementById('bgm');
+const btn = document.getElementById('musicBtn');
+const flower = document.querySelector('.flower');
+
+function playMusicOnce() {
+  bgm.play().catch(()=>{});
+  btn.textContent = '⏸ Pause Music';
+}
+
+btn.addEventListener('click', () => {
+  if (bgm.paused) {
+    bgm.play();
+    btn.textContent = '⏸ Pause Music';
+  } else {
+    bgm.pause();
+    btn.textContent = '🎵 Play Music';
+  }
+});
+
+flower.addEventListener('click', () => {
+  flower.classList.toggle('bloom');
+  playMusicOnce();
+});
+
+setTimeout(() => {
+  flower.classList.add('bloom');
+}, 1800);
+</script>
+<!-- Service Worker Registration -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => {
+          console.log('Service Worker registered!', reg);
+        })
+        .catch(err => {
+          console.log('Service Worker registration failed:', err);
+        });
+    });
+  }
+</script>
+</body>
+</html>
